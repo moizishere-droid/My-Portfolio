@@ -184,12 +184,12 @@ export const skills = [
   },
   {
     title: 'Backend & Deployment',
-    items: ['SQL', 'FastAPI', 'Streamlit', 'Docker', 'PostgreSQL (Neon)', 'SQLite', 'GitHub Actions CI/CD', 'HuggingFace Spaces', 'Modal'],
+    items: ['SQL', 'FastAPI', 'Streamlit', 'Docker', 'PostgreSQL (Neon)', 'SQLite', 'Git', 'GitHub Actions CI/CD', 'Hugging Face Spaces', 'Modal'],
     projectIds: ['loan-risk', 'codementor', 'medrag'],
   },
   {
     title: 'Evaluation & Inference',
-    items: ['F1 / ROC AUC', 'Regression Evaluation', 'SHAP Explainability', 'ONNX Runtime', 'HumanEval', 'Executable Code Evaluation', 'pytest', 'Retrieval Latency Benchmarking'],
+    items: ['F1 / ROC AUC', 'Regression Evaluation', 'SHAP Explainability', 'ONNX Runtime', 'HumanEval', 'Executable Code Evaluation', 'RAGAS', 'pytest', 'Retrieval Latency Benchmarking'],
     projectIds: ['loan-risk', 'codementor', 'medrag'],
   },
 ];
