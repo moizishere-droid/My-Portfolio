@@ -28,7 +28,7 @@ export default function Contact() {
             <em>something real.</em>
           </h2>
           <p>
-            Internships. Research. Freelance projects.
+            Internships. Junior AI/ML roles. Research.
             <br />
             Based in Karachi. Open to working remotely.
           </p>

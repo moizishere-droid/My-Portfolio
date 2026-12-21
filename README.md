@@ -4,7 +4,8 @@ React + Vite portfolio featuring Loan Risk, CodeMentor, and MedRAG, in that orde
 
 ## Content and interactions
 
-- Real application screenshots in `public/images/projects/`, with descriptive alt text.
+- Current real application screenshots in `public/images/projects/`, with descriptive alt text. Loan Risk and CodeMentor use account-free public workspaces; MedRAG uses verified accounts.
+- Loan Risk includes drift monitoring and calibration; CodeMentor reflects the deployed V2 DPO adapter and its matched functional evaluation; MedRAG includes the 120-question retrieval and answer benchmark.
 - Project filters, list/gallery views, detail dialogs, and problem/approach/outcome descriptions.
 - Grouped skills linked to the projects that demonstrate them; no proficiency percentages.
 - BS Software Engineering, University of Karachi; expected graduation in 2027.

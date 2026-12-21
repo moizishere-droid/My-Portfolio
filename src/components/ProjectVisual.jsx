@@ -4,8 +4,8 @@ export default function ProjectVisual({ project, compact = false }) {
       <img
         src={`${import.meta.env.BASE_URL}${project.screenshot}`}
         alt={project.screenshotAlt}
-        width="1280"
-        height="720"
+        width={project.screenshotWidth}
+        height={project.screenshotHeight}
         loading="lazy"
         decoding="async"
       />

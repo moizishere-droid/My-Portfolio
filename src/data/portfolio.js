@@ -1,82 +1,79 @@
 export const projects = [
   {
-    "id": "loan-risk",
-    "number": "01",
-    "category": "Classical ML",
-    "title": "Loan Risk Assessment System",
-    "problem": "Assess default risk and explain the factors behind each prediction.",
-    "approach": "Use shared profile-group splits, training-only preprocessing, and validation-selected LightGBM, Random Forest, and GMM models.",
-    "outcome": "Held-out default F1 0.8375, ROC-AUC 0.9498 and accuracy 93.44% on 4,865 records. The complete new-applicant workflow scored F1 0.8428 and ROC-AUC 0.9485 on 4,401 records using predicted rates. Rate R² 0.9070 and RMSE 0.9746 percentage points; the rate model requires a preassigned loan grade. Cluster silhouette 0.2336 indicates overlapping groups.",
-    "screenshot": "images/projects/loan-risk.png",
-    "screenshotAlt": "Loan Risk Assessment application preview with an illustrative assessment.",
-    "workflow": "Clean 32,581 rows to 32,408; split matching profiles together into shared 70/15/15 partitions; fit transformations on training only; select models on validation; evaluate held-out records and the predicted-rate workflow; verify ONNX parity; deploy a Docker Space with Streamlit, private FastAPI and PostgreSQL. Assessments and explanations are saved atomically.",
-    "description": "An explainable loan assessment application with three ONNX inference models and SHAP explanations from native tree estimators. New applicants receive an estimated rate before default scoring; existing loans use their assigned rate. Authenticated staff can review read-only applicant profiles and assessment histories across staff accounts within one bank deployment. PostgreSQL stores assessments, explanations and lookup audit records. The 0.60 threshold produces an illustrative decision requiring independent lending-policy validation.",
-    "status": "Live on HF Spaces",
-    "tags": [
-      "LightGBM",
-      "Random Forest",
-      "GMM",
-      "ONNX Runtime",
-      "SHAP",
-      "FastAPI",
-      "Streamlit",
-      "PostgreSQL",
-      "Docker",
-      "HuggingFace Spaces"
+    id: 'loan-risk',
+    number: '01',
+    category: 'Classical ML',
+    title: 'Loan Risk Assessment System',
+    problem:
+      'Assess default risk, estimate interest rates, and explain the factors behind each prediction.',
+    approach:
+      'Use grouped holdout evaluation, training-only preprocessing, validation-selected models, and ONNX inference with SHAP explanations.',
+    outcome:
+      'On 4,865 held-out loans: F1 0.8375, ROC-AUC 0.9498, and accuracy 93.44%. Interest-rate R² was 0.9070 on 4,401 records (RMSE 0.9746 percentage points). The new-applicant chain achieved F1 0.8428 and ROC-AUC 0.9485. Five-bin ECE was 2.50 percentage points; Brier score was 0.0553. GMM silhouette 0.2336 indicates overlapping groups.',
+    screenshot: 'images/projects/loan-risk.jpg',
+    screenshotWidth: 1366,
+    screenshotHeight: 551,
+    screenshotAlt:
+      'Loan Risk Assessment home page with an account-free workspace and illustrative assessment overview.',
+    workflow:
+      'Clean 32,581 rows to 32,408; group matching profiles into a shared 70/15/15 split; fit preprocessing on training only; select LightGBM, Random Forest and GMM models on validation; evaluate the held-out classifier, regression and predicted-rate workflow. Verify ONNX parity and deploy with Docker and GitHub Actions CI/CD. On-demand Evidently reports compare workspace inputs against the training reference; calibration uses labelled held-out records.',
+    description:
+      'Explainable default-risk, interest-rate and borrower-profile predictions with three ONNX models and native-estimator SHAP explanations. The public, account-free workspace supports new and existing loan assessments, applicant records, assessment history, and model monitoring. PostgreSQL preserves earlier records and isolates demo assessments by browser session. Evidently detects input drift (not live performance); the calibration dashboard reports held-out probability reliability. The 0.60 threshold is illustrative, and a loan grade must be preassigned.',
+    status: 'Live on HF Spaces',
+    tags: [
+      'LightGBM',
+      'Random Forest',
+      'GMM',
+      'ONNX Runtime',
+      'SHAP',
+      'Evidently AI',
+      'FastAPI',
+      'Streamlit',
+      'PostgreSQL',
+      'Docker',
+      'GitHub Actions',
+      'Hugging Face Spaces',
     ],
-    "metrics": [
-      {
-        "value": "F1 0.8375",
-        "label": "Default classification"
-      },
-      {
-        "value": "AUC 0.9498",
-        "label": "Default ROC-AUC"
-      },
-      {
-        "value": "R² 0.9070",
-        "label": "Interest-rate regression"
-      }
+    metrics: [
+      { value: 'F1 0.8375', label: 'Default classification' },
+      { value: 'AUC 0.9498', label: 'Default ROC-AUC' },
+      { value: 'R² 0.9070', label: 'Interest-rate regression' },
     ],
-    "links": [
-      {
-        "label": "GitHub",
-        "href": "https://github.com/moizishere-droid/loan-risk-system"
-      },
-      {
-        "label": "Live Demo",
-        "href": "https://abdulmoiz123-loan-risk-app.hf.space"
-      },
-      {
-        "label": "Models",
-        "href": "https://huggingface.co/Abdulmoiz123/loan-risk-models"
-      }
+    links: [
+      { label: 'GitHub', href: 'https://github.com/moizishere-droid/loan-risk-system' },
+      { label: 'Live Demo', href: 'https://abdulmoiz123-loan-risk-app.hf.space' },
+      { label: 'Models', href: 'https://huggingface.co/Abdulmoiz123/loan-risk-models' },
     ],
-    "practiceTitle": "",
-    "practice": []
+    practiceTitle: '',
+    practice: [],
   },
   {
     id: 'codementor',
     number: '02',
     category: 'LLM Fine-tuning',
     title: 'CodeMentor-LLM',
-    problem: 'Adapt a small instruction model for coding assistance and evaluate generated code with executable tests.',
-    approach: 'Train assistant-only QLoRA SFT, select epoch 2, construct executable-test-based preferences for DPO, and evaluate generated code with functional benchmarks.',
-    outcome: 'The merged NF4 model passed 10/10 debugging, 6/6 translation and 4/4 JavaScript smoke tests. Live warm requests averaged 2.94 s (10 requests); 92 local application tests passed.',
+    problem:
+      'Adapt a compact instruction model for coding assistance and evaluate against a prompt-only baseline.',
+    approach:
+      'Train assistant-only 4-bit QLoRA SFT on balanced code data, select checkpoint 500, then apply DPO to authored chosen/rejected pairs and compare matched functional tasks.',
+    outcome:
+      'SFT reduced perplexity from 2.42 to 2.07 on 1,000 held-out examples. DPO scored 91.67% preference accuracy on 60 authored validation pairs. On eight matched code tasks, V1 SFT/DPO each passed 2/8, V2 SFT/DPO each passed 4/8, and prompt-only passed 6/8. DPO was selected to demonstrate the fine-tuning pipeline, not superior coding accuracy. Two warm direct-proxy requests began streaming in 1.36–2.59 s; these are observations, not an SLA.',
     screenshot: 'images/projects/codementor.png',
-    screenshotAlt: 'Code Mentor LLM sign-in page with coding workspace introduction and account form.',
+    screenshotWidth: 1366,
+    screenshotHeight: 768,
+    screenshotAlt:
+      'CodeMentor LLM V2 account-free home page with Home, Chat and Requests navigation.',
     workflow:
-      'Clean 20,022 records to 19,024; split into 15,219 train, 1,902 validation and 1,903 test examples. Train assistant-only SFT for three epochs on Modal A10G, select epoch 2 (validation loss 0.5491), then train DPO on 133 of 166 verified preference pairs with 33 held out for validation. Merge in BF16, serve with NF4 quantization and evaluate executable coding tasks and hosted application behavior.',
+      'Combine Glaive Code Assistant and NVIDIA OpenCodeInstruct into 10,000 balanced examples (8,000 train, 1,000 validation, 1,000 test). Train rank-16, alpha-32 NF4 QLoRA with BF16 compute for two SFT epochs on Modal A10G; select checkpoint 500. Train DPO for one epoch on 240 preference pairs, with 60 for validation. Package the pinned adapter, test matched functional tasks, and serve streaming requests with GPU memory snapshots and GitHub Actions checks.',
     description:
-      'Coding assistant adapted from Llama-3.2-3B-Instruct using QLoRA SFT and executable-test-based DPO preferences. A combined FastAPI/Streamlit Hugging Face Space serves streamed responses through the merged NF4 model on Modal A10G. Authenticated users can continue multi-turn chats, resume earlier conversations and view private grouped history.',
+      'V2 coding assistant based on Llama 3.2 3B Instruct with a pinned DPO adapter loaded onto its 4-bit NF4 base. FastAPI and Streamlit provide an account-free workspace with Home, Chat and Requests, browser-local saved conversations and stars, and dynamic token-budgeted conversation history. The serving context is 4,096 tokens (up to 3,072 input and 1,024 output). A snapshot-optimized Modal A10G service streams real generated text through a Hugging Face Docker Space. No RAG or cross-device history.',
     status: 'Live on HF Spaces',
     tags: [
-      'Llama-3.2-3B',
+      'Llama 3.2 3B',
       'QLoRA',
       'SFT',
       'DPO',
       'NF4',
-      'HumanEval',
       'PEFT',
       'W&B',
       'Modal',
@@ -87,31 +84,16 @@ export const projects = [
       'GitHub Actions',
     ],
     metrics: [
-      {
-        value: '10/10',
-        label: 'Merged model debugging tests',
-      },
-      {
-        value: '2.94 s',
-        label: 'Mean warm response · 10 requests',
-      },
-      {
-        value: '92 tests',
-        label: 'Automated checks',
-      },
+      { value: '2.42 → 2.07', label: 'Held-out SFT perplexity' },
+      { value: '91.67%', label: 'DPO preference accuracy · 60 pairs' },
+      { value: '1.36–2.59 s', label: 'Warm first text · 2 requests' },
     ],
     links: [
+      { label: 'GitHub', href: 'https://github.com/moizishere-droid/CodeMentor-LLM' },
+      { label: 'Live Demo', href: 'https://abdulmoiz123-codementor-llm-combined.hf.space' },
       {
-        label: 'GitHub',
-        href: 'https://github.com/moizishere-droid/CodeMentor-LLM',
-      },
-      {
-        label: 'Live Demo',
-        href: 'https://abdulmoiz123-codementor-llm-combined.hf.space',
-      },
-      {
-        label: 'Model',
-        href: 'https://huggingface.co/Abdulmoiz123/codementor-llm-merged',
+        label: 'V2 Release',
+        href: 'https://github.com/moizishere-droid/CodeMentor-LLM/blob/main/backend/src/model_release.json',
       },
     ],
     practiceTitle: '',
@@ -122,17 +104,21 @@ export const projects = [
     number: '03',
     category: 'RAG Systems',
     title: 'MedRAG',
-    problem: 'Retrieve traceable medical evidence while keeping private documents isolated to their chat.',
+    problem:
+      'Retrieve traceable medical evidence while keeping personal research documents isolated to their chat.',
     approach:
-      'Fuse dense and BM25 search with reciprocal rank fusion, rerank candidates with a CPU ONNX cross-encoder, and supplement passages with source-supported Neo4j relationships.',
+      'Fuse dense and BM25 search with reciprocal rank fusion, rerank 20 candidates to five evidence chunks using a CPU ONNX cross-encoder, and enrich with source-supported Neo4j relationships.',
     outcome:
-      'Deployed on Modal with real answer streaming and 22,696 curated text chunks. Verified 458 Python tests with 90.22% statement coverage, plus hosted checks of citations, history and chat-scoped PDF isolation. Software verification does not establish clinical accuracy or a fixed response-time guarantee.',
-    screenshot: 'images/projects/medrag.png',
-    screenshotAlt: 'MedRAG research landing page with a medical question and source-connected chat workspace.',
+      'On 120 source-linked questions (40 each from PubMed, WHO and openFDA), exact-gold Recall@5 was 86.67% and MRR@5 was 0.751. Same-model LLM-judge mean reference agreement was 93.75%, faithfulness 99.58%, relevance 94.58%, and citation support 93.33%. Citation-index validity was 100%, not proof of claim support. The benchmark is not an independent clinical accuracy assessment. Warm ONNX reranking took 1.58–1.94 s across three samples; hosted total latency varies.',
+    screenshot: 'images/projects/medrag.jpg',
+    screenshotWidth: 1366,
+    screenshotHeight: 768,
+    screenshotAlt:
+      'MedRAG authenticated research workspace with a chat sidebar, research question composer, and PDF attachment control.',
     workflow:
-      'Collect and deduplicate PubMed abstracts, OpenFDA labels and WHO documents; create source-aware chunks and dense/sparse indexes; retrieve 20 fused candidates and rerank to five passages; stream a cited answer and atomically save the completed conversation. Validate ownership, upload publication and failure handling before deployment. Uses pretrained models without medical model fine-tuning.',
+      'Collect and deduplicate PubMed abstracts, openFDA labels and WHO documents; create source-aware chunks and dense/sparse Qdrant indexes; fuse results with RRF and rerank 20 candidates to five using FP32 ONNX. Overlap retrieval and graph lookup, stream cited answers, and save completed conversations atomically. Verify a 120-question benchmark, email confirmation, chat isolation, PDF upload scope and persistent storage before CI/CD deployment.',
     description:
-      'An educational medical evidence assistant with multilingual answers and numbered citations across PubMed, WHO and OpenFDA. Combines hybrid retrieval, cross-encoder reranking and a label-derived drug knowledge graph. FastAPI and Streamlit provide authenticated saved chats, chat-scoped PDF uploads, verified source figures and tables, and real incremental answer streaming. Deployed on Modal with PostgreSQL persistence and Docker support for local use; not clinically validated.',
+      'Educational, multilingual medical evidence assistant with citations from 22,696 indexed chunks. Combines hybrid retrieval, cross-encoder reranking and a drug knowledge graph. FastAPI and Streamlit provide real answer streaming, saved private chats and chat-scoped PDF uploads. New users verify their email and are signed in automatically on confirmation; existing accounts remain compatible. Deployed on Modal with PostgreSQL persistence, Docker and guarded GitHub Actions CI/CD. Not clinically validated or a substitute for medical care.',
     status: 'Live on Modal',
     tags: [
       'Hybrid Retrieval',
@@ -143,17 +129,23 @@ export const projects = [
       'FastAPI',
       'Streamlit',
       'PostgreSQL',
+      'SMTP',
       'Modal',
       'Docker',
+      'GitHub Actions',
     ],
     metrics: [
-      { value: '22,696', label: 'Curated text chunks' },
-      { value: '458 tests', label: 'Python verification' },
-      { value: '90.22%', label: 'Statement coverage' },
+      { value: '22,696', label: 'Indexed text chunks' },
+      { value: '86.67%', label: 'Gold Recall@5 · 120 questions' },
+      { value: '93.75%', label: 'LLM-judged reference agreement' },
     ],
     links: [
       { label: 'GitHub', href: 'https://github.com/moizishere-droid/medrag' },
       { label: 'Live Demo', href: 'https://moizishere-droid--medrag.modal.run/' },
+      {
+        label: 'Evaluation',
+        href: 'https://github.com/moizishere-droid/medrag/blob/main/docs/evaluation/quality_evaluation.md',
+      },
     ],
     practiceTitle: '',
     practice: [],
@@ -163,7 +155,15 @@ export const projects = [
 export const skills = [
   {
     title: 'Classical ML',
-    items: ['Python', 'Pandas / NumPy', 'scikit-learn', 'LightGBM', 'Random Forest', 'Gaussian Mixture Models', 'Optuna'],
+    items: [
+      'Python',
+      'Pandas / NumPy',
+      'scikit-learn',
+      'LightGBM',
+      'Random Forest',
+      'Gaussian Mixture Models',
+      'Optuna',
+    ],
     projectIds: ['loan-risk'],
   },
   {
@@ -174,7 +174,15 @@ export const skills = [
   },
   {
     title: 'LLMs & Fine-tuning',
-    items: ['Transformers', 'QLoRA / PEFT', 'Supervised Fine-tuning (SFT)', 'Direct Preference Optimization (DPO)', 'NF4 Quantization', 'W&B Tracking'],
+    items: [
+      'Transformers',
+      'QLoRA / PEFT',
+      'Supervised Fine-tuning (SFT)',
+      'Direct Preference Optimization (DPO)',
+      'NF4 Quantization',
+      'Token-budgeted History',
+      'W&B Tracking',
+    ],
     projectIds: ['codementor'],
   },
   {
@@ -184,12 +192,37 @@ export const skills = [
   },
   {
     title: 'Backend & Deployment',
-    items: ['SQL', 'FastAPI', 'Streamlit', 'Docker', 'PostgreSQL (Neon)', 'SQLite', 'Git', 'GitHub Actions CI/CD', 'Hugging Face Spaces', 'Modal'],
+    items: [
+      'SQL',
+      'FastAPI',
+      'Streamlit',
+      'Docker',
+      'PostgreSQL (Neon)',
+      'SQLite',
+      'Git',
+      'GitHub Actions CI/CD',
+      'Hugging Face Spaces',
+      'Modal',
+      'SMTP Email Verification',
+    ],
     projectIds: ['loan-risk', 'codementor', 'medrag'],
   },
   {
     title: 'Evaluation & Inference',
-    items: ['F1 / ROC AUC', 'Regression Evaluation', 'SHAP Explainability', 'ONNX Runtime', 'HumanEval', 'Executable Code Evaluation', 'RAGAS', 'pytest', 'Retrieval Latency Benchmarking'],
+    items: [
+      'F1 / ROC AUC',
+      'Regression Evaluation',
+      'SHAP Explainability',
+      'ONNX Runtime',
+      'Evidently AI / Data Drift',
+      'Probability Calibration',
+      'Executable Code Evaluation',
+      'Perplexity / Preference Accuracy',
+      'Recall@5 / MRR',
+      'LLM-judged RAG Evaluation',
+      'pytest',
+      'Latency Benchmarking',
+    ],
     projectIds: ['loan-risk', 'codementor', 'medrag'],
   },
 ];
@@ -213,11 +246,11 @@ export const education = [
 
 export const projectSummaries = {
   'loan-risk':
-    'Explainable default-risk, rate and borrower-profile predictions with grouped holdout evaluation, ONNX inference, authenticated staff assessment history and audited lookups.',
+    'Explainable credit-risk, interest-rate and borrower-profile predictions with ONNX inference, an account-free assessment workspace, Evidently input drift monitoring and probability calibration.',
   codementor:
-    'A QLoRA SFT and DPO coding assistant trained on 15,219 SFT examples and 133 verified training preference pairs. Functional code evaluation, NF4 inference on Modal and private multi-turn chats.',
+    'V2 QLoRA SFT + DPO coding assistant with 8,000 training examples, 240 preference training pairs, browser-local chat history, a 4,096-token context and snapshot-optimized GPU streaming.',
   medrag:
-    'Searches 22,696 medical text chunks with hybrid retrieval and reranking. Streams cited, multilingual answers with saved chats and private PDF uploads. Deployed on Modal; an educational demo.',
+    'Retrieves evidence from 22,696 indexed medical chunks with hybrid search and ONNX reranking. Evaluated on 120 source-linked questions; supports verified accounts, private chats and chat-scoped PDFs.',
 };
 
 export const email = 'abdulmoiz.aiml.dev@gmail.com';

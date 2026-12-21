@@ -5,7 +5,9 @@ function HeroWords({ children }) {
   return children.split(' ').map((word, index) => (
     <span key={`${word}-${index}`}>
       {index > 0 && ' '}
-      <span className="hero-word"><LetterText>{word}</LetterText></span>
+      <span className="hero-word">
+        <LetterText>{word}</LetterText>
+      </span>
     </span>
   ));
 }
@@ -19,10 +21,7 @@ export default function Hero({ onSelectProject, theme, toggleTheme }) {
           <span className="status-dot" />
           AI / ML Engineer · Karachi, Pakistan
         </p>
-        <h1
-          className="hero-title"
-          aria-label="I build AI applications—from models to deployment."
-        >
+        <h1 className="hero-title" aria-label="I build AI applications—from models to deployment.">
           <span className="hero-line" aria-hidden="true">
             <HeroWords>I build</HeroWords>{' '}
             <em>
@@ -39,7 +38,8 @@ export default function Hero({ onSelectProject, theme, toggleTheme }) {
         <p className="hero-subtitle">
           Machine learning, LLM fine-tuning, and RAG systems.
           <br />
-          Final-year Software Engineering student · Graduating in 2027 · Open to AI/ML internships.
+          Final-year Software Engineering student · Graduating in 2027 · Open to AI/ML internships
+          and junior roles.
         </p>
         <div className="hero-buttons">
           <Button href="#contact">Get in touch</Button>

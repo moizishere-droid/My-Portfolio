@@ -8,13 +8,17 @@ const phases = [
     'Understand the problem, inspect the data, and establish a measurable baseline.',
   ],
   ['02', 'Experiment', 'Compare models, tune with Optuna, and track what changes and why.'],
-  ['03', 'Evaluate', 'Measure quality with F1, AUC, RAGAS, BLEU, and explainability methods.'],
+  [
+    '03',
+    'Evaluate',
+    'Measure quality with F1, ROC-AUC, calibration, perplexity, and retrieval evaluation.',
+  ],
   [
     '04',
     'Engineer',
     'Refactor notebooks into documented APIs, reusable modules, and tested pipelines.',
   ],
-  ['05', 'Deploy', 'Package with Docker and ship to HuggingFace Spaces with CI/CD.'],
+  ['05', 'Deploy', 'Package with Docker and deploy to Hugging Face Spaces and Modal with CI/CD.'],
   ['06', 'Keep learning', 'Build the next system on the lessons from the previous one.'],
 ];
 

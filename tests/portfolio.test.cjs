@@ -9,7 +9,6 @@ const bundleFile = () =>
     fs.readdirSync('dist/assets').find((file) => file.endsWith('.js')),
   );
 
-
 async function render({ width = 1440, height = 900, cardHeight = 0, reducedMotion = true } = {}) {
   const { JSDOM, VirtualConsole } = require('jsdom');
   const errors = [];
@@ -89,18 +88,44 @@ async function render({ width = 1440, height = 900, cardHeight = 0, reducedMotio
 
 test('featured content has valid screenshots, evidence links, and current education', async () => {
   const { projects, skills, education } = await import('../src/data/portfolio.js');
-  assert.deepEqual(projects.map(project => project.id), ['loan-risk', 'codementor', 'medrag']);
+  assert.deepEqual(
+    projects.map((project) => project.id),
+    ['loan-risk', 'codementor', 'medrag'],
+  );
   for (const project of projects) {
     assert.ok(fs.existsSync(path.join('public', project.screenshot)));
     assert.ok(project.screenshotAlt);
-    assert.ok(project.links.some(link => link.label === 'Live Demo'));
-    assert.ok(project.metrics.every(metric => !/phases/.test(metric.value)));
+    assert.ok(project.links.some((link) => link.label === 'Live Demo'));
+    assert.ok(project.metrics.every((metric) => !/phases/.test(metric.value)));
   }
   for (const skill of skills) {
-    for (const id of skill.projectIds) assert.ok(projects.some(project => project.id === id));
+    for (const id of skill.projectIds) assert.ok(projects.some((project) => project.id === id));
   }
   assert.equal(education[0].title, 'BS Software Engineering');
   assert.equal(education[0].completion, 'Expected graduation: 2027');
+});
+
+test('current project releases include verified metrics, access modes and screenshot dimensions', async () => {
+  const { projects, skills, projectSummaries } = await import('../src/data/portfolio.js');
+  const [loan, code, med] = projects;
+  assert.match(loan.description, /account-free/);
+  assert.match(loan.description, /Evidently/);
+  assert.match(loan.outcome, /2.50 percentage points/);
+  assert.match(code.description, /4,096 tokens/);
+  assert.match(code.description, /browser-local/);
+  assert.match(code.outcome, /91.67%/);
+  assert.match(code.outcome, /prompt-only passed 6\/8/);
+  assert.ok(code.links.some((link) => link.label === 'V2 Release'));
+  assert.match(med.description, /verify their email/);
+  assert.match(med.outcome, /120 source-linked questions/);
+  assert.match(med.outcome, /93.75%/);
+  assert.match(med.outcome, /not an independent clinical accuracy assessment/);
+  for (const project of projects) {
+    assert.ok(project.screenshotWidth > 0 && project.screenshotHeight > 0);
+    assert.equal(project.metrics.length, 3);
+    assert.ok(projectSummaries[project.id]);
+  }
+  assert.ok(skills.some((skill) => skill.items.includes('Evidently AI / Data Drift')));
 });
 
 test('filters work and opens main project details and links without practice projects', async () => {

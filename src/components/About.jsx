@@ -20,11 +20,14 @@ export default function About() {
 
             {/* Personal Introduction */}
             <p>
-              I am Abdul Moiz, a final-year Software Engineering student at UBIT, University of Karachi.
-              I build ML applications, fine-tuned LLMs, and RAG systems.
+              I am Abdul Moiz, a final-year Software Engineering student at UBIT, University of
+              Karachi. I build ML applications, fine-tuned LLMs, and RAG systems.
             </p>
 
-            <p>I turn notebook experiments into tested, deployed software.</p>
+            <p>
+              I turn notebook experiments into tested, deployed software, from model evaluation to
+              CI/CD, monitoring, and streaming inference.
+            </p>
 
             <p>
               <strong>Currently exploring:</strong> Agentic AI, including tool calling and
@@ -56,10 +59,10 @@ export default function About() {
         {/* Projects Built */}
         <div>
           <strong>
-            <span data-count="20">20</span>+
+            <span data-count="3">3</span>
           </strong>
-          <span>Projects built</span>
-          <small className="metric-context">Across learning and applied AI</small>
+          <span>Featured projects</span>
+          <small className="metric-context">End-to-end deployed AI systems</small>
         </div>
 
         {/* Academic CGPA */}

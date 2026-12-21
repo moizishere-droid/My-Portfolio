@@ -243,10 +243,10 @@ export default function ProjectEditor({ onSelectProject, theme, toggleTheme }) {
                   [
                     'Python',
                     'TensorFlow / PyTorch',
-                    'LangChain / LangGraph',
+                    'Transformers / QLoRA',
                     'FastAPI',
                     'Docker',
-                    'HuggingFace',
+                    'Hugging Face / Modal',
                   ].map((label) => (
                     <div className="stack-item" key={label}>
                       <Icon name="code" size={12} />

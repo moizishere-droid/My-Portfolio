@@ -28,13 +28,13 @@ export default function Resume() {
           <div className="resume-paper" aria-hidden="true">
             <div>
               <span>ABDUL MOIZ</span>
-              <small>AI / ML ENGINEER</small>
+              <small>KARACHI, PAKISTAN</small>
             </div>
 
             <i />
             <i />
 
-            <p>EXPERIENCE & PROJECTS</p>
+            <p>TECHNICAL SKILLS & PROJECTS</p>
 
             <i />
             <i />
